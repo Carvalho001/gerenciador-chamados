@@ -1,12 +1,29 @@
 package br.com.faculdade.gerenciadorchamados.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "chamados")
 public class Chamado {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String titulo;
     private String solicitante;
     private String setor;
+
+    @Enumerated(EnumType.STRING)
     private Prioridade prioridade;
+
+    @Enumerated(EnumType.STRING)
     private StatusChamado status;
 
     public Chamado() {
